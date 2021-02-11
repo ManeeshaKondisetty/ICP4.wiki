@@ -31,6 +31,43 @@ Source code: [CSS](https://github.com/ManeeshaKondisetty/ICP4/blob/main/Hover/ho
 
 In this task, we can fetch data from Github API using jQuery and map the response to display the required information.
 
+**Approach:**
+
+After entering the username, Ajax request is sent to the server in order to fetch the user details for the corresponding Username.
+
+```
+$.ajax({
+        url: "https://api.github.com/users/" + user,
+        type: 'GET',
+        success: function (response, status, statusCode) {
+            if (statusCode.status === 200) {
+                showUser(response);
+            } else {
+                noSuchUser(user);
+            }
+        },
+        error: function (response, status, statusCode) {
+            noSuchUser(user);
+        }
+    })
+```
+
+When a user is found, we will fetch the values from the response and display.
+```
+    $("#heading").text(user.login);
+    $("#userid").text(user.id);
+    $("#proPic").attr("src", user.avatar_url);
+
+    $('#proPic').click(function () {
+        window.open($(this)[0].src, '_blank')
+    });
+    $('#repos').text(user.public_repos);
+    const proLink = $("#proLink");
+    proLink.text("Link to Profile");
+    proLink.attr("href", user.html_url);
+    $('#name').text(user.name);
+```
+
 Below is the screen where we need to enter the username we are looking for and click "Enter".
 
 ![](https://github.com/ManeeshaKondisetty/ICP4/blob/main/Hover/Wiki_Imgs/task2-1.png)
